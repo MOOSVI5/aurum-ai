@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>Aurum AI — Multi-Market Demo Terminal</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#0d1524;--line:#24324a;--text:#eaf0fb;--muted:#8ea0bc;--gold:#e9b95b;--green:#35d39a;--red:#ff6f7d;--blue:#79aaff;--shadow:0 18px 48px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b2c49 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1500px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f6d88e,#b47b2b);display:grid;place-items:center;color:#111;font-size:24px;font-weight:900;box-shadow:0 8px 25px #e9b95b35}.brand h1{font-size:19px;letter-spacing:.14em;margin:0}.brand small{color:var(--muted);display:block;letter-spacing:.04em}.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.pill b{color:var(--green)}.btn{border:1px solid var(--line);background:#17243a;color:var(--text);padding:9px 13px;border-radius:10px}.btn:hover{border-color:#6883ae}.btn.primary{background:linear-gradient(135deg,#e9bd66,#bd8435);border:0;color:#16120b;font-weight:800}.btn.danger{color:#ff9ca5}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,#121d30,#0e1727);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.span3{grid-column:span 3}.eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.metric{font-size:26px;font-weight:750;letter-spacing:-.04em;margin:6px 0}.sub{color:var(--muted);font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h2{font-size:15px;margin:0}.tabs,.asset-tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 10px;border-radius:9px;font-size:12px}.tab.active{background:#243652;color:#fff;border-color:#47668e}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kpi{padding:14px;border:1px solid var(--line);border-radius:13px;background:#111b2c}.kpi .metric{font-size:22px}.marketlist{display:flex;flex-direction:column;gap:7px}.marketrow{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:center;gap:8px;padding:10px;border:1px solid transparent;border-radius:10px;background:#0d1728;cursor:pointer}.marketrow:hover,.marketrow.selected{border-color:#526d91;background:#172640}.symbol{font-weight:700}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:400}.price{text-align:right;font-variant-numeric:tabular-nums}.change{text-align:right;font-size:12px}.chartwrap{height:260px;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.chartfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.signal{display:flex;align-items:center;gap:8px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.signal.buy .dot{background:var(--green)}.signal.sell .dot{background:var(--red)}.indicatorgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.indicator{background:#0c1524;border:1px solid var(--line);border-radius:10px;padding:10px}.indicator strong{display:block;font-size:16px;margin-top:4px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted)}input,select{background:#0b1423;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;min-width:0;width:100%}.tradeform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tradeform .wide{grid-column:1/-1}.actions{display:flex;gap:8px}.actions button{flex:1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #243149;font-size:12px}th{color:var(--muted);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}.empty{text-align:center;color:var(--muted);padding:22px}.notice{border:1px solid #715b32;background:#2a2418;color:#f2d59a;border-radius:11px;padding:11px 13px;font-size:12px}.mutedbox{background:#0c1524;border:1px dashed #34445f;border-radius:10px;padding:11px;color:var(--muted);font-size:12px}.footer{padding:18px 4px;color:var(--muted);font-size:11px;text-align:center}.hide{display:none!important}
+@media(max-width:950px){.span8,.span7,.span5,.span4,.span3{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:12px}.top{align-items:flex-start}.brand h1{font-size:16px}.topright{justify-content:flex-end}.pill{display:none}.card{padding:13px}.kpis{gap:8px}.kpi{padding:11px}.kpi .metric{font-size:19px}.chartwrap{height:220px}.indicatorgrid{grid-template-columns:1fr 1fr}.marketrow{grid-template-columns:1.2fr 1fr auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div><h1>AURUM AI</h1><small>MULTI-MARKET DEMO TERMINAL</small></div></div>
+ <div class="topright"><span class="pill"><b>●</b> PAPER TRADING</span><span class="pill" id="feedStatus">Connecting to Binance…</span><button class="btn" id="refreshBtn">↻ Refresh</button></div>
+</header>
+<div class="notice" style="margin-bottom:14px">Demo environment only. No real orders are sent. Binance crypto prices are fetched from public market endpoints; stocks, forex and broker-priced metals use clearly labelled sample prices until a data provider is connected.</div>
+<section class="kpis">
+ <div class="kpi"><div class="eyebrow">Paper balance</div><div class="metric" id="balance">$10,000.00</div><div class="sub">Starting demo equity</div></div>
+ <div class="kpi"><div class="eyebrow">Open positions</div><div class="metric" id="openCount">0</div><div class="sub">Simulated positions</div></div>
+ <div class="kpi"><div class="eyebrow">Unrealized P/L</div><div class="metric" id="unrealized">$0.00</div><div class="sub">Open paper trades</div></div>
+ <div class="kpi"><div class="eyebrow">Closed trades P/L</div><div class="metric" id="realized">$0.00</div><div class="sub">After simulated fees</div></div>
+</section>
+<main class="grid">
+ <section class="card span4">
+  <div class="sectionhead"><h2>Markets</h2><span class="eyebrow">Watchlist</span></div>
+  <div class="asset-tabs" id="assetTabs">
+   <button class="tab active" data-kind="All">All</button><button class="tab" data-kind="Metals">Metals</button><button class="tab" data-kind="Stocks">Stocks</button><button class="tab" data-kind="Forex">Forex</button><button class="tab" data-kind="Crypto">Crypto</button>
+  </div>
+  <div class="marketlist" id="marketList" style="margin-top:12px"></div>
+ </section>
+ <section class="card span8">
+  <div class="sectionhead"><div><div class="eyebrow" id="selectedType">METALS · SAMPLE FEED</div><h2 id="selectedName">Gold / US Dollar</h2></div><div class="tabs" id="ranges"><button class="tab active" data-range="1D">1D</button><button class="tab" data-range="1W">1W</button><button class="tab" data-range="1M">1M</button></div></div>
+  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><div class="metric" id="selectedPrice">$2,350.00</div><div id="selectedChange" class="positive">+0.42%</div></div>
+  <div class="chartwrap"><canvas id="priceChart"></canvas></div>
+  <div class="chartfoot"><span id="chartSource">Sample feed · illustrative data</span><span>Indicative chart · not investment advice</span></div>
+ </section>
+ <section class="card span7">
+  <div class="sectionhead"><h2>AI market analysis</h2><span class="eyebrow">Technical indicators</span></div>
+  <div class="signal" id="signal"><span class="dot"></span><span id="signalText">Calculating signal…</span></div>
+  <p class="sub" id="signalReason" style="margin:7px 0 13px">Signals are educational indicators, not predictions.</p>
+  <div class="indicatorgrid">
+   <div class="indicator"><div class="eyebrow">RSI (14)</div><strong id="rsi">—</strong><span class="sub" id="rsiLabel">Neutral</span></div>
+   <div class="indicator"><div class="eyebrow">MACD</div><strong id="macd">—</strong><span class="sub" id="macdLabel">—</span></div>
+   <div class="indicator"><div class="eyebrow">SMA (20)</div><strong id="sma">—</strong><span class="sub">Trend reference</span></div>
+   <div class="indicator"><div class="eyebrow">Bollinger</div><strong id="boll">—</strong><span class="sub">20-period bands</span></div>
+   <div class="indicator"><div class="eyebrow">Volatility</div><strong id="vol">—</strong><span class="sub">Recent range</span></div>
+   <div class="indicator"><div class="eyebrow">Feed quality</div><strong id="quality">Demo</strong><span class="sub" id="qualityLabel">Source status</span></div>
+  </div>
+ </section>
+ <section class="card span5">
+  <div class="sectionhead"><h2>Paper trade</h2><span class="eyebrow">No real orders</span></div>
+  <div class="tradeform">
+   <div class="field wide"><label>Selected instrument</label><input id="tradeSymbol" value="XAUUSD" readonly></div>
+   <div class="field"><label>Order side</label><select id="side"><option value="BUY">Buy / Long</option><option value="SELL">Sell / Short</option></select></div>
+   <div class="field"><label>Quantity</label><input id="qty" type="number" min="0.0001" step="any" value="0.01"></div>
+   <div class="field"><label>Stop loss (price)</label><input id="sl" type="number" step="any" placeholder="Optional"></div>
+   <div class="field"><label>Take profit (price)</label><input id="tp" type="number" step="any" placeholder="Optional"></div>
+   <div class="field wide"><div class="sub" id="tradeEstimate">Estimated notional: —</div></div>
+   <div class="actions wide"><button class="btn primary" id="placeTrade">Open demo position</button></div>
+  </div>
+  <p class="sub">Simulated fee: 0.10% per side. Position sizing and risk are your responsibility.</p>
+ </section>
+ <section class="card span12">
+  <div class="sectionhead"><h2>Open demo positions</h2><button class="btn" id="closeAll">Close all</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Instrument</th><th>Side</th><th class="num">Qty</th><th class="num">Entry</th><th class="num">Mark</th><th class="num">P/L</th><th>Risk levels</th><th></th></tr></thead><tbody id="positions"><tr><td colspan="8" class="empty">No open positions yet.</td></tr></tbody></table></div>
+ </section>
+ <section class="card span12">
+  <div class="sectionhead"><h2>Trade history</h2><button class="btn" id="resetBtn">Reset demo account</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Time</th><th>Instrument</th><th>Action</th><th class="num">Qty</th><th class="num">Entry</th><th class="num">Exit</th><th class="num">Net P/L</th></tr></thead><tbody id="history"><tr><td colspan="7" class="empty">No completed trades.</td></tr></tbody></table></div>
+ </section>
+ <section class="card span12">
+  <div class="sectionhead"><h2>Strategy backtest</h2><span class="eyebrow">Selected market · illustrative history</span></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" id="backtestBtn">Run SMA crossover backtest</button><span class="sub" id="backtestResult">Uses the currently displayed sample/candle series. Past performance does not predict future results.</span></div>
+ </section>
+</main>
+<div class="footer">AURUM AI · DEMO SOFTWARE · Binance public market data where available · No brokerage connection · Not financial advice</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Number.isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}):'—';
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:6});
+const assets=[
+ {s:'XAUUSD',n:'Gold / US Dollar',k:'Metals',p:2350.00,c:.42,src:'Sample feed'},
+ {s:'XAGUSD',n:'Silver / US Dollar',k:'Metals',p:29.45,c:-.18,src:'Sample feed'},
+ {s:'AAPL',n:'Apple Inc.',k:'Stocks',p:212.30,c:.65,src:'Sample feed'},
+ {s:'MSFT',n:'Microsoft',k:'Stocks',p:445.10,c:.31,src:'Sample feed'},
+ {s:'NVDA',n:'NVIDIA',k:'Stocks',p:142.80,c:1.12,src:'Sample feed'},
+ {s:'EURUSD',n:'Euro / US Dollar',k:'Forex',p:1.0842,c:.08,src:'Sample feed'},
+ {s:'GBPUSD',n:'British Pound / US Dollar',k:'Forex',p:1.2715,c:-.12,src:'Sample feed'},
+ {s:'USDJPY',n:'US Dollar / Japanese Yen',k:'Forex',p:149.82,c:.21,src:'Sample feed'},
+ {s:'BTCUSDT',n:'Bitcoin / Tether',k:'Crypto',p:67000,c:1.25,src:'Binance public API',binance:true},
+ {s:'ETHUSDT',n:'Ethereum / Tether',k:'Crypto',p:3500,c:.72,src:'Binance public API',binance:true},
+ {s:'BNBUSDT',n:'BNB / Tether',k:'Crypto',p:590,c:-.44,src:'Binance public API',binance:true},
+ {s:'PAXGUSDT',n:'PAX Gold / Tether',k:'Metals',p:2350,c:.24,src:'Binance public API',binance:true}
+];
+let selected='XAUUSD',filter='All',range='1D',candles={},positions=[],history=[],balance=10000,realized=0;
+function asset(){return assets.find(a=>a.s===selected)}
+function seedSeries(a){let arr=[],p=a.p;for(let i=0;i<100;i++){p*=1+(Math.sin(i*.47+a.s.length)*.0012)+(Math.cos(i*.17)*.0005);arr.push(p)}arr[99]=a.p;return arr}
+assets.forEach(a=>candles[a.s]=seedSeries(a));
+function renderMarkets(){
+ const list=assets.filter(a=>filter==='All'||a.k===filter);
+ $('marketList').innerHTML=list.map(a=>`<div class="marketrow ${a.s===selected?'selected':''}" data-s="${a.s}"><div class="symbol">${a.s}<small>${a.n}</small></div><div class="price">${fmt(a.p)}</div><div class="change ${a.c>=0?'positive':'negative'}">${a.c>=0?'+':''}${a.c.toFixed(2)}%</div></div>`).join('');
+ document.querySelectorAll('.marketrow').forEach(el=>el.onclick=()=>selectAsset(el.dataset.s));
+}
+function selectAsset(s){selected=s;renderMarkets();renderSelected()}
+function renderSelected(){
+ const a=asset();$('selectedType').textContent=a.k.toUpperCase()+' · '+a.src.toUpperCase();$('selectedName').textContent=a.n;$('selectedPrice').textContent=fmt(a.p);$('selectedChange').textContent=(a.c>=0?'+':'')+a.c.toFixed(2)+'%';$('selectedChange').className=a.c>=0?'positive':'negative';$('chartSource').textContent=a.src+(a.binance?' · live ticker where API reachable':' · illustrative sample prices');$('tradeSymbol').value=a.s;updateEstimate();drawChart();calcIndicators();
+}
+function drawChart(){
+ const cv=$('priceChart'),ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const vals=candles[selected]||seedSeries(asset()),min=Math.min(...vals)*.998,max=Math.max(...vals)*1.002,pad=14;
+ ctx.strokeStyle='#25334a';ctx.lineWidth=1;for(let i=0;i<5;i++){let y=pad+(h-2*pad)*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const x=i=>i*(w/(vals.length-1)),y=v=>h-pad-(v-min)/(max-min)*(h-2*pad);
+ ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.strokeStyle='#e9b95b';ctx.lineWidth=2;ctx.stroke();
+ const grad=ctx.createLinearGradient(0,pad,0,h);grad.addColorStop(0,'#e9b95b33');grad.addColorStop(1,'#e9b95b00');ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.fillStyle='#8ea0bc';ctx.font='10px system-ui';ctx.fillText(fmt(max),5,12);ctx.fillText(fmt(min),5,h-4);
+}
+function sma(v,n){return v.slice(-n).reduce((a,b)=>a+b,0)/Math.min(n,v.length)}
+function calcIndicators(){
+ let v=candles[selected],last=v[v.length-1],avg=sma(v,20),diff=last-avg;
+ let changes=v.slice(1).map((x,i)=>x-v[i]),g=changes.slice(-14).filter(x=>x>0).reduce((a,b)=>a+b,0)/14,l=Math.abs(changes.slice(-14).filter(x=>x<0).reduce((a,b)=>a+b,0))/14;
+ let rsi=l===0?100:100-100/(1+g/l),fast=sma(v,12),slow=sma(v,26),macd=fast-slow;
+ let variance=v.slice(-20).reduce((a,x)=>a+(x-avg)**2,0)/20,sd=Math.sqrt(variance),upper=avg+2*sd,lower=avg-2*sd;
+ let vote=(last>avg?1:-1)+(macd>0?1:-1)+(rsi<35?1:rsi>65?-1:0),sig=vote>=2?'BUY':vote<=-2?'SELL':'NEUTRAL';
+ $('rsi').textContent=rsi.toFixed(1);$('rsiLabel').textContent=rsi<30?'Oversold zone':rsi>70?'Overbought zone':'Neutral range';$('macd').textContent=macd.toFixed(4);$('macdLabel').textContent=macd>0?'Above zero':'Below zero';$('sma').textContent=fmt(avg);$('boll').textContent=fmt(lower)+' – '+fmt(upper);$('vol').textContent=(sd/avg*100).toFixed(2)+'%';$('quality').textContent=asset().binance?'API':'Demo';$('qualityLabel').textContent=asset().binance?'Public ticker':'Sample series';
+ $('signal').className='signal '+(sig==='BUY'?'buy':sig==='SELL'?'sell':'');$('signalText').textContent=sig+' BIAS';$('signalReason').textContent=`Price is ${last>avg?'above':'below'} its 20-period average; MACD is ${macd>0?'positive':'negative'}. Indicator vote: ${vote}. This is a simple educational rule, not an AI prediction.`;
+}
+async function fetchBinance(){
+ let ok=0;for(const a of assets.filter(x=>x.binance)){
+  try{let r=await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+a.s,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();a.p=Number(d.lastPrice);a.c=Number(d.priceChangePercent);a.src='Binance public API';let cr=await fetch('https://api.binance.com/api/v3/klines?symbol='+a.s+'&interval=1h&limit=100',{cache:'no-store'});if(cr.ok){let rows=await cr.json();candles[a.s]=rows.map(x=>Number(x[4]))}ok++;
+  }catch(e){a.src='Binance unavailable · fallback sample'}
+ }
+ $('feedStatus').textContent=ok?'Binance connected · '+ok+' symbols':'Binance offline · sample fallback';renderMarkets();renderSelected();renderPositions();
+}
+function updateEstimate(){let q=Number($('qty').value)||0;$('tradeEstimate').textContent='Estimated notional: '+money(q*asset().p)+' · indicative only'}
+function openPosition(){
+ let a=asset(),q=Number($('qty').value),side=$('side').value,sl=Number($('sl').value)||null,tp=Number($('tp').value)||null;
+ if(!q||q<=0){alert('Enter a quantity greater than zero.');return}
+ if(sl!==null&&sl<=0||tp!==null&&tp<=0){alert('Stop loss and take profit must be positive prices.');return}
+ let cost=q*a.p;if(side==='BUY'&&cost>balance){alert('Not enough demo balance for this position. Reduce quantity.');return}
+ let fee=cost*.001;balance-=fee;positions.push({id:Date.now()+Math.random(),s:a.s,side,q,entry:a.p,sl,tp,fee,opened:new Date()});renderPositions();renderKpis();
+}
+function pnl(p,mark){return (mark-p.entry)*p.q*(p.side==='BUY'?1:-1)}
+function closePosition(id){
+ let p=positions.find(x=>x.id===id);if(!p)return;let a=assets.find(x=>x.s===p.s),gross=pnl(p,a.p),fee=a.p*p.q*.001,net=gross-fee-p.fee;balance+=p.q*a.p+net-(p.side==='BUY'?p.q*p.entry:0); // paper ledger adjustment below is normalized
+ // Keep account equity consistent for either direction using initial margin-free cash accounting.
+ balance-=p.q*a.p+net-(p.side==='BUY'?p.q*p.entry:0);
+ balance+=gross-fee;realized+=net;
+ history.unshift({time:new Date(),s:p.s,side:p.side,q:p.q,entry:p.entry,exit:a.p,net});
+ positions=positions.filter(x=>x.id!==id);renderPositions();renderHistory();renderKpis();
+}
+function renderPositions(){
+ $('positions').innerHTML=positions.length?positions.map(p=>{let a=assets.find(x=>x.s===p.s),v=pnl(p,a.p);return `<tr><td>${p.s}</td><td>${p.side}</td><td class="num">${fmt(p.q)}</td><td class="num">${fmt(p.entry)}</td><td class="num">${fmt(a.p)}</td><td class="num ${v>=0?'positive':'negative'}">${money(v)}</td><td>${p.sl?'SL '+fmt(p.sl):'—'} / ${p.tp?'TP '+fmt(p.tp):'—'}</td><td><button class="btn danger" data-close="${p.id}">Close</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">No open positions yet.</td></tr>';
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closePosition(Number(b.dataset.close)));renderKpis();
+}
+function renderHistory(){$('history').innerHTML=history.length?history.map(h=>`<tr><td>${h.time.toLocaleString()}</td><td>${h.s}</td><td>${h.side}</td><td class="num">${fmt(h.q)}</td><td class="num">${fmt(h.entry)}</td><td class="num">${fmt(h.exit)}</td><td class="num ${h.net>=0?'positive':'negative'}">${money(h.net)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No completed trades.</td></tr>'}
+function renderKpis(){let u=positions.reduce((s,p)=>s+pnl(p,assets.find(a=>a.s===p.s).p),0);$('balance').textContent=money(balance);$('openCount').textContent=positions.length;$('unrealized').textContent=money(u);$('unrealized').className='metric '+(u>=0?'positive':'negative');$('realized').textContent=money(realized);$('realized').className='metric '+(realized>=0?'positive':'negative')}
+function runBacktest(){let v=candles[selected],cash=10000,units=0,fee=.001,trades=0;for(let i=25;i<v.length;i++){let prevFast=sma(v.slice(0,i),10),prevSlow=sma(v.slice(0,i),20),f=sma(v.slice(0,i+1),10),s=sma(v.slice(0,i+1),20);if(units===0&&prevFast<=prevSlow&&f>s){units=(cash*(1-fee))/v[i];cash=0;trades++}else if(units>0&&prevFast>=prevSlow&&f<s){cash=units*v[i]*(1-fee);units=0;trades++}}let end=cash+units*v[v.length-1];$('backtestResult').textContent=`SMA 10/20 · starting $10,000 · ending ${money(end)} · return ${((end/10000-1)*100).toFixed(2)}% · ${trades} execution(s). Historical sample only; excludes slippage and is not a forecast.`}
+document.querySelectorAll('#assetTabs .tab').forEach(b=>b.onclick=()=>{filter=b.dataset.kind;document.querySelectorAll('#assetTabs .tab').forEach(x=>x.classList.toggle('active',x===b));renderMarkets()});
+document.querySelectorAll('#ranges .tab').forEach(b=>b.onclick=()=>{range=b.dataset.range;document.querySelectorAll('#ranges .tab').forEach(x=>x.classList.toggle('active',x===b));let a=asset(),base=candles[a.s];let n=range==='1D'?100:range==='1W'?70:40;candles[a.s]=base.slice(-n);drawChart();calcIndicators()});
+$('placeTrade').onclick=openPosition;$('qty').oninput=updateEstimate;$('refreshBtn').onclick=fetchBinance;$('backtestBtn').onclick=runBacktest;$('closeAll').onclick=()=>[...positions].forEach(p=>closePosition(p.id));
+$('resetBtn').onclick=()=>{if(!confirm('Reset demo balance and erase all demo trade history?'))return;positions=[];history=[];balance=10000;realized=0;renderPositions();renderHistory();renderKpis()};
+window.addEventListener('resize',drawChart);
+renderMarkets();renderSelected();renderKpis();fetchBinance();
+</script>
+</body></html>
