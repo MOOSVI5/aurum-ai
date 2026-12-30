@@ -92,7 +92,23 @@ async function startDeploy(e){
 }
 function modal(){document.getElementById("modal").classList.add("show")}
 function close(){document.getElementById("modal").classList.remove("show")}
-async function developerAccess(){const email=prompt("Creator Studio email:");if(!email)return;const normalized=email.trim().toLowerCase();const password=prompt("Enter your password. If you have never set one, tap Cancel and use Forgot Password.");if(!password){if(confirm("Send a password-reset link to "+normalized+"?")){const {error}=await db.auth.resetPasswordForEmail(normalized,{redirectTo:"https://momi-creator-studio.vercel.app/"});alert(error?"Could not send reset email: "+error.message:"Password-reset email sent. Open it on this device, then set a new password.");}return;}const {data,error}=await db.auth.signInWithPassword({email:normalized,password});if(error){if(confirm("Sign-in failed: "+error.message+"\n\nSend a password-reset link instead?")){const {error:resetError}=await db.auth.resetPasswordForEmail(normalized,{redirectTo:"https://momi-creator-studio.vercel.app/"});alert(resetError?"Could not send reset email: "+resetError.message:"Password-reset email sent. Open it on this device, then set a new password.");}return;}currentUser=data.user||data.session?.user||null;document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";alert(currentUser?"Signed in successfully.":"Sign-in could not be completed.");}
+async function developerAccess(){
+  const email=prompt("Creator Studio email:");
+  if(!email)return;
+  const normalized=email.trim().toLowerCase();
+  const {error:sendError}=await db.auth.signInWithOtp({
+    email:normalized,
+    options:{shouldCreateUser:false,emailRedirectTo:"https://momi-creator-studio.vercel.app/"}
+  });
+  if(sendError){alert("Could not send sign-in code: "+sendError.message);return;}
+  const token=prompt("Enter the 6-digit sign-in code from your email. Do not tap an email link.");
+  if(!token)return;
+  const {data,error}=await db.auth.verifyOtp({email:normalized,token:token.trim(),type:"email"});
+  if(error){alert("Sign-in failed: "+error.message);return;}
+  currentUser=data.user||data.session?.user||null;
+  document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";
+  alert(currentUser?"Signed in successfully.":"Sign-in could not be completed.");
+}
 async function submitApp(e){e.preventDefault();if(demoOwnerMode){alert("Owner preview only: sign-in is simulated. Connect a real account to publish apps.");return}if(!currentUser){await developerAccess();return}const name=document.getElementById("appName").value.trim(),url=document.getElementById("appUrl").value.trim(),cat=document.getElementById("category").value,description=document.getElementById("description").value.trim();if(!/^https?:\/\//i.test(url)){alert("Enter a public http or https URL.");return}const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,7);const {error}=await db.from("apps").insert({owner_id:currentUser.id,name,slug,public_url:url,category:cat,description,status:"pending"});if(error){alert("Submission failed: "+error.message);return}e.target.reset();close();alert("Your app has been submitted for review. It will appear publicly after approval.");}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
 search.addEventListener("input",render);
