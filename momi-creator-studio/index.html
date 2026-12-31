@@ -38,20 +38,20 @@ body{font-family:Manrope,system-ui,sans-serif;font-size:15px;font-weight:500;let
 @media(max-width:850px){.apps{grid-template-columns:repeat(2,1fr)}}@media(max-width:570px){.wrap{padding:15px}.top{align-items:flex-start}.brand h1{font-size:13px}.nav .btn{padding:9px 10px;font-size:11px}.hero{padding:38px 0 24px}.hero p{font-size:14px}.apps{grid-template-columns:1fr}.app{min-height:180px}.toolbar{align-items:stretch}.search{width:100%}}
 </style></head>
 <body data-theme="white-red"><div class="wrap">
-<header class="top"><div class="brand"><img class="mark" src="/icon.svg" alt="MOMI Creator Studio logo" width="52" height="52"><div><h1>MOMI | CREATOR | STUDIO</h1><small>CREATE. LAUNCH. DISCOVER.</small></div></div><nav class="nav"><div class="theme-switcher" role="group" aria-label="Choose a colour theme"><button class="theme-choice" data-theme-choice="white-red" aria-pressed="true">White + Red</button><button class="theme-choice" data-theme-choice="red-black" aria-pressed="false">Red + Black</button><button class="theme-choice" data-theme-choice="white-black" aria-pressed="false">White + Black</button><button class="theme-choice" data-theme-choice="classic" aria-pressed="false">Classic</button><button class="theme-choice" data-theme-choice="gloomy" aria-pressed="false">Gloomy</button><button class="theme-choice" data-theme-choice="vintage" aria-pressed="false">Vintage</button><button class="theme-choice" data-theme-choice="horror" aria-pressed="false">Horror</button><button class="theme-choice" data-theme-choice="vampire" aria-pressed="false">Vampire</button><button class="theme-choice" data-theme-choice="kids" aria-pressed="false">Kids</button><button class="theme-choice" data-theme-choice="animation" aria-pressed="false">Animation</button><button class="theme-choice" data-theme-choice="gold-silver" aria-pressed="false">Gold + Silver</button></div><button class="btn install-btn" id="installBtn">Install app</button><button class="btn" id="developerBtn">Sign in / Sign up</button><button class="btn" id="demoOwnerBtn" type="button">Preview as owner</button><button class="btn" id="deployTop">Deploy from GitHub</button><button class="btn primary" id="submitTop">Submit an app</button></nav></header>
+<header class="top"><div class="brand"><img class="mark" src="/icon.svg" alt="MOMI Creator Studio logo" width="52" height="52"><div><h1>MOMI | CREATOR | STUDIO</h1><small>CREATE. LAUNCH. DISCOVER.</small></div></div><nav class="nav"><div class="theme-switcher" role="group" aria-label="Choose a colour theme"><button class="theme-choice" data-theme-choice="white-red" aria-pressed="true">White + Red</button><button class="theme-choice" data-theme-choice="red-black" aria-pressed="false">Red + Black</button><button class="theme-choice" data-theme-choice="white-black" aria-pressed="false">White + Black</button><button class="theme-choice" data-theme-choice="classic" aria-pressed="false">Classic</button><button class="theme-choice" data-theme-choice="gloomy" aria-pressed="false">Gloomy</button><button class="theme-choice" data-theme-choice="vintage" aria-pressed="false">Vintage</button><button class="theme-choice" data-theme-choice="horror" aria-pressed="false">Horror</button><button class="theme-choice" data-theme-choice="vampire" aria-pressed="false">Vampire</button><button class="theme-choice" data-theme-choice="kids" aria-pressed="false">Kids</button><button class="theme-choice" data-theme-choice="animation" aria-pressed="false">Animation</button><button class="theme-choice" data-theme-choice="gold-silver" aria-pressed="false">Gold + Silver</button></div><button class="btn install-btn" id="installBtn">Install app</button><button class="btn primary" id="submitTop">Submit an app</button></nav></header>
 <section class="hero"><div class="eyebrow">A home for independent apps</div><h2>Build something.<br><span>Put it out there.</span></h2><p>Discover useful apps, launch your own work, and bring new ideas to an audience beyond the usual platforms.</p><div class="hero-actions"><button class="btn primary" id="exploreBtn">Explore apps ↓</button><button class="btn" id="submitHero">I’m a developer</button></div></section>
 <div class="rule"></div>
 <section id="directory"><div class="toolbar"><h3>Explore the directory</h3><input class="search" id="search" placeholder="Search apps or categories…" aria-label="Search apps"></div><div class="filters" id="filters"><button class="filter active" data-category="All">All apps</button><button class="filter" data-category="Productivity">Productivity</button><button class="filter" data-category="Creative">Creative</button><button class="filter" data-category="Business">Business</button><button class="filter" data-category="Education">Education</button><button class="filter" data-category="Lifestyle">Lifestyle</button></div><div class="apps" id="apps"></div></section>
 <footer class="bottom"><span>MOMI | CREATOR | STUDIO</span><span class="mono">CREATE. LAUNCH. DISCOVER.</span><span>Independent creators. Useful ideas.</span></footer>
 </div>
 <div class="modal" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployTitle"><div class="dialog deploy-dialog"><h3 id="deployTitle">Deploy an app from GitHub</h3><p>Connect a repository and launch it through Vercel.</p><form id="deployForm"><div class="field"><label for="repoUrl">GitHub repository URL</label><input id="repoUrl" type="url" placeholder="https://github.com/owner/repository" required></div><div class="field"><label for="deployName">Project name (optional)</label><input id="deployName" maxlength="50" placeholder="my-app"></div><div class="deploy-help"><strong>Deploy directly:</strong> The studio will validate the repository and start a production deployment. Current access is restricted to the studio owner and repositories under MOOSVI5.</div><div class="dialog-actions"><button type="button" class="btn" id="closeDeploy">Cancel</button><button class="btn primary" type="submit">Deploy repository</button></div></form></div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h3 id="dialogTitle">Submit your app</h3><p>Share an app that is already available at a public URL.</p><form id="appForm"><div class="field"><label for="appName">App name</label><input id="appName" required maxlength="70"></div><div class="field"><label for="appUrl">Public app URL</label><input id="appUrl" type="url" placeholder="https://…" required></div><div class="field"><label for="category">Category</label><select id="category"><option>Productivity</option><option>Creative</option><option>Business</option><option>Education</option><option>Lifestyle</option></select></div><div class="field"><label for="description">Short description</label><textarea id="description" maxlength="220" required></textarea></div><p class="note">Sign in with your email to submit. Submissions remain private until approved by the studio administrator.</p><div class="dialog-actions"><button type="button" class="btn" id="closeModal">Cancel</button><button class="btn primary" type="submit">Preview submission</button></div></form></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h3 id="dialogTitle">Submit your app</h3><p>Share an app that is already available at a public URL.</p><form id="appForm"><div class="field"><label for="appName">App name</label><input id="appName" required maxlength="70"></div><div class="field"><label for="appUrl">Public app URL</label><input id="appUrl" type="url" placeholder="https://…" required></div><div class="field"><label for="category">Category</label><select id="category"><option>Productivity</option><option>Creative</option><option>Business</option><option>Education</option><option>Lifestyle</option></select></div><div class="field"><label for="description">Short description</label><textarea id="description" maxlength="220" required></textarea></div><p class="note">No account required. Your submission will be reviewed before it appears in the public directory.</p><div class="dialog-actions"><button type="button" class="btn" id="closeModal">Cancel</button><button class="btn primary" type="submit">Preview submission</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://zsplfmiozqcaatsuukuw.supabase.co";
 const SUPABASE_KEY="sb_publishable_rp8Au4LQ49CoPymRiAGLAg_FvLV8a03";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null;let demoOwnerMode=false;
+
 let deferredInstallPrompt=null;
 const installBtn=document.getElementById("installBtn");
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;});
@@ -72,24 +72,6 @@ function render(){const q=search.value.trim().toLowerCase();const shown=apps.fil
 async function loadApps(){const {data,error}=await db.from("apps").select("name,slug,public_url,category,description").eq("status","approved").order("created_at",{ascending:false});if(error){console.error(error);root.innerHTML='<div class="empty">Directory is temporarily unavailable. Please try again.</div>';return}apps=data||[];render()}
 function openDeploy(){document.getElementById("deployModal").classList.add("show")}
 function closeDeploy(){document.getElementById("deployModal").classList.remove("show")}
-async function startDeploy(e){
-  e.preventDefault();
-  if(!currentUser){await developerAccess();return}
-  const repoUrl=document.getElementById("repoUrl").value.trim();
-  const projectName=document.getElementById("deployName").value.trim();
-  const submit=e.submitter;
-  submit.disabled=true;submit.textContent="Starting deployment…";
-  try{
-    const {data:{session}}=await db.auth.getSession();
-    if(!session?.access_token)throw new Error("Please sign in again.");
-    const response=await fetch("/api/deploy",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({repoUrl,projectName})});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.error||"Deployment could not be started.");
-    closeDeploy();
-    alert("Deployment started for "+result.projectName+". Status: "+result.state+"."+(result.url?"\\nPreview: "+result.url:"")+"\\nOpen Vercel Deployments to follow the build.");
-  }catch(error){alert(error.message||"Deployment failed.");}
-  finally{submit.disabled=false;submit.textContent="Deploy repository";}
-}
 function modal(){document.getElementById("modal").classList.add("show")}
 function close(){document.getElementById("modal").classList.remove("show")}
 async function developerAccess(){
@@ -109,22 +91,21 @@ async function developerAccess(){
   document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";
   alert(currentUser?"Signed in successfully.":"Sign-in could not be completed.");
 }
-async function submitApp(e){e.preventDefault();if(demoOwnerMode){alert("Owner preview only: sign-in is simulated. Connect a real account to publish apps.");return}if(!currentUser){await developerAccess();return}const name=document.getElementById("appName").value.trim(),url=document.getElementById("appUrl").value.trim(),cat=document.getElementById("category").value,description=document.getElementById("description").value.trim();if(!/^https?:\/\//i.test(url)){alert("Enter a public http or https URL.");return}const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,7);const {error}=await db.from("apps").insert({owner_id:currentUser.id,name,slug,public_url:url,category:cat,description,status:"pending"});if(error){alert("Submission failed: "+error.message);return}e.target.reset();close();alert("Your app has been submitted for review. It will appear publicly after approval.");}
+async function submitApp(e){
+  e.preventDefault();
+  const name=document.getElementById("appName").value.trim(),url=document.getElementById("appUrl").value.trim(),cat=document.getElementById("category").value,description=document.getElementById("description").value.trim();
+  if(!/^https?:\\/\\//i.test(url)){alert("Enter a public http or https URL.");return}
+  const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,7);
+  const {error}=await db.from("apps").insert({owner_id:null,name,slug,public_url:url,category:cat,description,status:"pending"});
+  if(error){alert("Submission failed: "+error.message);return}
+  e.target.reset();close();alert("Your app has been submitted for review. It will appear publicly after approval.");
+}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
 search.addEventListener("input",render);
 document.getElementById("submitTop").addEventListener("click",modal);
-document.getElementById("deployTop").addEventListener("click",openDeploy);
-document.getElementById("closeDeploy").addEventListener("click",closeDeploy);
-document.getElementById("deployModal").addEventListener("click",e=>{if(e.target.id==="deployModal")closeDeploy()});
-document.getElementById("deployForm").addEventListener("submit",startDeploy);
-document.getElementById("submitHero").addEventListener("click",developerAccess);
-document.getElementById("demoOwnerBtn").addEventListener("click",()=>{demoOwnerMode=!demoOwnerMode;currentUser=demoOwnerMode?{id:"demo-owner-preview",email:"owner-preview@momi.local"}:null;document.getElementById("developerBtn").textContent=demoOwnerMode?"Preview profile active":"Sign in / Sign up";document.getElementById("demoOwnerBtn").textContent=demoOwnerMode?"Exit owner preview":"Preview as owner";alert(demoOwnerMode?"Owner preview enabled. This is a simulated profile for UI testing only; it cannot access or change Supabase data.":"Owner preview ended.");});
-document.getElementById("developerBtn").addEventListener("click",async()=>{if(currentUser){const {error}=await db.auth.signOut();if(error)alert(error.message);else alert("You are signed out.");}else await developerAccess()});
 document.getElementById("exploreBtn").addEventListener("click",()=>document.getElementById("directory").scrollIntoView({behavior:"smooth"}));
 document.getElementById("closeModal").addEventListener("click",close);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
 document.getElementById("appForm").addEventListener("submit",submitApp);
-db.auth.onAuthStateChange((event,session)=>{if(demoOwnerMode)return;currentUser=session?.user||null;document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";if(event==="PASSWORD_RECOVERY"){setTimeout(async()=>{const next=prompt("Set a new Creator Studio password (at least 6 characters):");if(!next)return;if(next.length<6){alert("Use at least 6 characters.");return;}const {error}=await db.auth.updateUser({password:next});alert(error?"Password update failed: "+error.message:"Password updated. You are now signed in.");},300);}});
-db.auth.getSession().then(({data})=>{if(demoOwnerMode)return;currentUser=data.session?.user||null;document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";});
 loadApps();
 </script></body></html>
