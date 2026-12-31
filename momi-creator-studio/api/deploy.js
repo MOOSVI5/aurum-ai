@@ -22,12 +22,11 @@ export default async function handler(req, res) {
     const parts = parsed.pathname.split("/").filter(Boolean);
     if (parts.length !== 2) return res.status(400).json({ error: "Use the format https://github.com/MOOSVI5/repository." });
     const owner = parts[0], repo = parts[1].replace(/\.git$/i, "");
-    if (owner.toLowerCase() !== "moosvi5" || !/^[A-Za-z0-9_.-]{1,100}$/.test(repo)) {
-      return res.status(403).json({ error: "For now, deployments are limited to repositories under the connected MOOSVI5 GitHub account." });
+    if (owner.toLowerCase() !== "moosvi5" || repo.toLowerCase() !== "momi-creator-studio.") {
+      return res.status(403).json({ error: "Testing deployments are restricted to the MOMI Creator Studio repository." });
     }
 
-    const name = String(projectName || repo).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 52);
-    if (!name || name.length < 1) return res.status(400).json({ error: "Enter a valid project name." });
+    const name = "momi-creator-studio";
 
     const gh = await fetch("https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo), {
       headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }
