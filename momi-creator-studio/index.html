@@ -44,8 +44,7 @@ body{font-family:Manrope,system-ui,sans-serif;font-size:15px;font-weight:500;let
 <section id="directory"><div class="toolbar"><h3>Explore the directory</h3><input class="search" id="search" placeholder="Search apps or categories…" aria-label="Search apps"></div><div class="filters" id="filters"><button class="filter active" data-category="All">All apps</button><button class="filter" data-category="Productivity">Productivity</button><button class="filter" data-category="Creative">Creative</button><button class="filter" data-category="Business">Business</button><button class="filter" data-category="Education">Education</button><button class="filter" data-category="Lifestyle">Lifestyle</button></div><div class="apps" id="apps"></div></section>
 <footer class="bottom"><span>MOMI | CREATOR | STUDIO</span><span class="mono">CREATE. LAUNCH. DISCOVER.</span><span>Independent creators. Useful ideas.</span></footer>
 </div>
-<div class="modal" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployTitle"><div class="dialog deploy-dialog"><h3 id="deployTitle">Deploy an app from GitHub</h3><p>Connect a repository and launch it through Vercel.</p><form id="deployForm"><div class="field"><label for="repoUrl">GitHub repository URL</label><input id="repoUrl" type="url" placeholder="https://github.com/owner/repository" required></div><div class="field"><label for="deployName">Project name (optional)</label><input id="deployName" maxlength="50" placeholder="my-app"></div><div class="deploy-help"><strong>Deploy directly:</strong> The studio will validate the repository and start a production deployment. Current access is restricted to the studio owner and repositories under MOOSVI5.</div><div class="dialog-actions"><button type="button" class="btn" id="closeDeploy">Cancel</button><button class="btn primary" type="submit">Deploy repository</button></div></form></div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h3 id="dialogTitle">Submit your app</h3><p>Share an app that is already available at a public URL.</p><form id="appForm"><div class="field"><label for="appName">App name</label><input id="appName" required maxlength="70"></div><div class="field"><label for="appUrl">Public app URL</label><input id="appUrl" type="url" placeholder="https://…" required></div><div class="field"><label for="category">Category</label><select id="category"><option>Productivity</option><option>Creative</option><option>Business</option><option>Education</option><option>Lifestyle</option></select></div><div class="field"><label for="description">Short description</label><textarea id="description" maxlength="220" required></textarea></div><p class="note">No account required. Your submission will be reviewed before it appears in the public directory.</p><div class="dialog-actions"><button type="button" class="btn" id="closeModal">Cancel</button><button class="btn primary" type="submit">Preview submission</button></div></form></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h3 id="dialogTitle">Submit your app</h3><p>Share an app that is already available at a public URL.</p><form id="appForm"><div class="field"><label for="appName">App name</label><input id="appName" required maxlength="70"></div><div class="field"><label for="appUrl">Public app URL</label><input id="appUrl" type="url" placeholder="https://…" required></div><div class="field"><label for="category">Category</label><select id="category"><option>Productivity</option><option>Creative</option><option>Business</option><option>Education</option><option>Lifestyle</option></select></div><div class="field"><label for="description">Short description</label><textarea id="description" maxlength="220" required></textarea></div><p class="note">No account required. Your submission will be reviewed before it appears in the public directory.</p><div class="dialog-actions"><button type="button" class="btn" id="closeModal">Cancel</button><button class="btn primary" type="submit">Submit for review</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://zsplfmiozqcaatsuukuw.supabase.co";
@@ -70,27 +69,8 @@ const root=document.getElementById("apps"),search=document.getElementById("searc
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){const q=search.value.trim().toLowerCase();const shown=apps.filter(a=>(category==="All"||a.category===category)&&[a.name,a.category,a.description].join(" ").toLowerCase().includes(q));root.innerHTML=shown.length?shown.map(a=>'<article class="app"><div class="appicon">'+esc(a.name.slice(0,1).toUpperCase())+'</div><h4>'+esc(a.name)+'</h4><p>'+esc(a.description)+'</p><div class="appfoot"><span class="tag">'+esc(a.category)+'</span><a class="open" href="'+esc(a.public_url)+'" target="_blank" rel="noopener">Open app ↗</a></div></article>').join(""):'<div class="empty">No approved apps here yet. Be the first to submit one.</div>'}
 async function loadApps(){const {data,error}=await db.from("apps").select("name,slug,public_url,category,description").eq("status","approved").order("created_at",{ascending:false});if(error){console.error(error);root.innerHTML='<div class="empty">Directory is temporarily unavailable. Please try again.</div>';return}apps=data||[];render()}
-function openDeploy(){document.getElementById("deployModal").classList.add("show")}
-function closeDeploy(){document.getElementById("deployModal").classList.remove("show")}
 function modal(){document.getElementById("modal").classList.add("show")}
 function close(){document.getElementById("modal").classList.remove("show")}
-async function developerAccess(){
-  const email=prompt("Creator Studio email:");
-  if(!email)return;
-  const normalized=email.trim().toLowerCase();
-  const {error:sendError}=await db.auth.signInWithOtp({
-    email:normalized,
-    options:{shouldCreateUser:false,emailRedirectTo:"https://momi-creator-studio.vercel.app/"}
-  });
-  if(sendError){alert("Could not send sign-in code: "+sendError.message);return;}
-  const token=prompt("Enter the 6-digit sign-in code from your email. Do not tap an email link.");
-  if(!token)return;
-  const {data,error}=await db.auth.verifyOtp({email:normalized,token:token.trim(),type:"email"});
-  if(error){alert("Sign-in failed: "+error.message);return;}
-  currentUser=data.user||data.session?.user||null;
-  document.getElementById("developerBtn").textContent=currentUser?"Sign out":"Sign in / Sign up";
-  alert(currentUser?"Signed in successfully.":"Sign-in could not be completed.");
-}
 async function submitApp(e){
   e.preventDefault();
   const name=document.getElementById("appName").value.trim(),url=document.getElementById("appUrl").value.trim(),cat=document.getElementById("category").value,description=document.getElementById("description").value.trim();
@@ -103,6 +83,7 @@ async function submitApp(e){
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
 search.addEventListener("input",render);
 document.getElementById("submitTop").addEventListener("click",modal);
+document.getElementById("submitHero").addEventListener("click",modal);
 document.getElementById("exploreBtn").addEventListener("click",()=>document.getElementById("directory").scrollIntoView({behavior:"smooth"}));
 document.getElementById("closeModal").addEventListener("click",close);
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});
