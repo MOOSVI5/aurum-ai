@@ -76,6 +76,7 @@ async function submitApp(e){
   e.preventDefault();
   const name=document.getElementById("appName").value.trim(),url=document.getElementById("appUrl").value.trim(),cat=document.getElementById("category").value,description=document.getElementById("description").value.trim();
   if(!/^https?:\/\//i.test(url)){alert("Enter a public http or https URL.");return}
+  if(description.length<10||description.length>220){alert("Description must be between 10 and 220 characters.");document.getElementById("description").focus();return}
   const slug=name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,7);
   const {error}=await db.from("apps").insert({owner_id:null,name,slug,public_url:url,category:cat,description,status:"pending"});
   if(error){alert("Submission failed: "+error.message);return}
