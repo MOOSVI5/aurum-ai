@@ -11,17 +11,8 @@ export default async function handler(req, res) {
     const supabaseKey = process.env.SUPABASE_ANON_KEY || "sb_publishable_rp8Au4LQ49CoPymRiAGLAg_FvLV8a03";
     if (!token) return res.status(503).json({ error: "Deployment service is not configured." });
 
-    const auth = req.headers.authorization || "";
-    if (!auth.startsWith("Bearer ")) return res.status(401).json({ error: "Sign in is required." });
-    const userResponse = await fetch(supabaseUrl + "/auth/v1/user", {
-      headers: { apikey: supabaseKey, Authorization: auth }
-    });
-    if (!userResponse.ok) return res.status(401).json({ error: "Your sign-in session is invalid or expired." });
-    const user = await userResponse.json();
-    if ((user.email || "").toLowerCase() !== "syali6511@gmail.com") {
-      return res.status(403).json({ error: "This account is not authorized to deploy projects." });
-    }
-
+    // Temporary test mode: no visitor sign-in required.
+    // Deployments remain restricted to public repositories owned by MOOSVI5 below.
     const { repoUrl, projectName } = req.body || {};
     let parsed;
     try { parsed = new URL(String(repoUrl || "")); } catch { return res.status(400).json({ error: "Enter a valid GitHub repository URL." }); }
