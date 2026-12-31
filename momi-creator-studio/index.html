@@ -39,6 +39,36 @@ body{font-family:Manrope,system-ui,sans-serif;font-size:15px;font-weight:500;let
 @media(max-width:850px){.apps{grid-template-columns:repeat(2,1fr)}}@media(max-width:570px){.wrap{padding:15px}.top{align-items:flex-start}.brand h1{font-size:13px}.nav .btn{padding:9px 10px;font-size:11px}.hero{padding:38px 0 24px}.hero p{font-size:14px}.apps{grid-template-columns:1fr}.app{min-height:180px}.toolbar{align-items:stretch}.search{width:100%}}
 
 .admin-card{position:relative}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.metricline{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font:11px "DM Mono",monospace;margin:8px 0 14px}.metricline b{color:var(--text)}.auth-user{font-size:11px;color:var(--muted)}[hidden]{display:none!important}
+
+/* Marketplace layout refresh — visual layer only */
+:root{--page-bg:#f7f7f8;--surface:#fff;--surface2:#fff5f6;--line:#e8d8dc;--text:#21191b;--muted:#78666a;--accent:#d51f40;--accent2:#f05a70;--accentText:#fff;--shadow:0 8px 24px #3b17200d;--field:#fff;--card:#fff}
+body{background:#f7f7f8;color:var(--text);font-size:14px}
+.wrap{max-width:1320px;padding:0 28px 30px}
+.top{position:sticky;top:0;z-index:4;margin:0 -28px;padding:13px 28px;background:#fff;box-shadow:0 2px 14px #2511170c;border-bottom:1px solid #eee5e7;align-items:center}
+.brand{min-width:235px}.mark{border-radius:50%;filter:none}.brand h1{font-size:14px;letter-spacing:.1em;color:#2a171c}.brand small{color:#8b7278;font-size:9px}
+.nav{gap:8px}.theme-switcher{max-width:360px;max-height:42px;overflow:auto;background:#faf7f8;border-color:#eee5e7;box-shadow:none}.theme-choice{padding:6px 8px;font-size:9px}
+.btn{border-radius:9px;box-shadow:none;border:1px solid #eadde0;text-shadow:none;background:#fff}.btn:hover{box-shadow:0 4px 12px #25111712;transform:translateY(-1px)}.btn:active{transform:translateY(0);box-shadow:none}.btn.primary{background:var(--accent);border-color:var(--accent);box-shadow:none;text-shadow:none}
+.hero{max-width:none;margin:25px 0 22px;padding:42px 46px;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#fff 58%,#fff0f2 100%);border:1px solid #f0e1e4;box-shadow:0 10px 30px #3b172008;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-100px;width:320px;height:320px;border-radius:50%;border:1px solid #d51f4018;box-shadow:0 0 0 34px #d51f4008,0 0 0 70px #d51f4005;pointer-events:none}
+.hero h2{font-size:clamp(34px,5vw,54px);max-width:690px;margin:12px 0;color:#24171a;letter-spacing:-.055em}.hero h2 span{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.hero p{max-width:620px;color:#77656a;font-size:15px}.hero-actions{position:relative;z-index:1}
+.rule{height:0;margin:24px 0}
+#directory{padding:24px 0 12px}
+.toolbar{margin:0 0 16px;align-items:center}.toolbar h3{font-size:23px;color:#27191d}
+.search{width:min(390px,100%);border-radius:10px;padding:13px 16px;background:#fff;border-color:#e7d9dc;box-shadow:0 2px 8px #25111708}
+.filters{gap:8px;margin-bottom:20px}.filter{border:1px solid #eadde0;background:#fff;color:#69565b;padding:9px 15px;font-size:12px}.filter.active{background:#fff0f2;color:var(--accent);border-color:#e9aab5;box-shadow:none}
+.apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app{min-height:205px;padding:19px;border:1px solid #eee4e6;border-radius:13px;background:#fff;box-shadow:0 3px 14px #29131a08;transition:transform .16s,box-shadow .16s,border-color .16s}
+.app:hover{transform:translateY(-3px);border-color:#e5b4bd;box-shadow:0 12px 24px #29131a10}
+.appicon{width:48px;height:48px;border-radius:12px;margin-bottom:13px;box-shadow:none}
+.app h4{font-size:16px;color:#2a1c20}.app p{font-size:12px;color:#7a686d}.metricline{gap:12px;color:#8a777c;font-size:10px}.metricline b{color:#45353a}
+.appfoot{padding-top:11px;border-top:1px solid #f2eaec}.tag{color:#9b4d5c}.open{color:var(--accent);font-size:11px}
+.hero[style*="padding:0"]{margin:0;padding:0!important}.hero[style*="padding:0"] .apps{gap:14px}.hero[style*="padding:0"] .app{min-height:100px;border-radius:12px;background:#fff;box-shadow:none}.hero[style*="padding:0"] .eyebrow{font-size:10px;color:#98757d}.hero[style*="padding:0"] #uniqueVisitors,.hero[style*="padding:0"] #approvedCount{color:#2c1c20}
+.bottom{margin-top:42px;padding:20px 0;border-top:1px solid #e9dfe2;color:#89777c}
+.modal{backdrop-filter:blur(4px)}.dialog{border-radius:16px;box-shadow:0 24px 70px #16090d30}
+@media(max-width:900px){.top{position:relative;flex-wrap:wrap}.nav{width:100%;justify-content:flex-start}.theme-switcher{max-width:100%}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 15px 22px}.top{margin:0 -15px;padding:12px 15px}.brand{min-width:0}.brand h1{font-size:12px}.nav{gap:6px}.theme-switcher{order:3;width:100%;max-height:none}.nav .btn{font-size:10px;padding:8px 10px}.hero{margin:16px 0;padding:28px 22px}.hero h2{font-size:36px}.hero p{font-size:13px}.hero:after{right:-170px}.apps{grid-template-columns:1fr}.toolbar{gap:12px}.toolbar h3{font-size:20px}.search{width:100%}.hero[style*="padding:0"] .apps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero[style*="padding:0"] .app{padding:14px}.hero[style*="padding:0"] #uniqueVisitors,.hero[style*="padding:0"] #approvedCount{font-size:25px!important}}
+
 </style></head>
 <body data-theme="white-red"><div class="wrap">
 <header class="top"><div class="brand"><img class="mark" src="/icon.svg" alt="MOMI Creator Studio logo" width="52" height="52"><div><h1>MOMI | CREATOR | STUDIO</h1><small>CREATE. LAUNCH. DISCOVER.</small></div></div><nav class="nav"><div class="theme-switcher" role="group" aria-label="Choose a colour theme"><button class="theme-choice" data-theme-choice="white-red" aria-pressed="true">White + Red</button><button class="theme-choice" data-theme-choice="red-black" aria-pressed="false">Red + Black</button><button class="theme-choice" data-theme-choice="white-black" aria-pressed="false">White + Black</button><button class="theme-choice" data-theme-choice="classic" aria-pressed="false">Classic</button><button class="theme-choice" data-theme-choice="gloomy" aria-pressed="false">Gloomy</button><button class="theme-choice" data-theme-choice="vintage" aria-pressed="false">Vintage</button><button class="theme-choice" data-theme-choice="horror" aria-pressed="false">Horror</button><button class="theme-choice" data-theme-choice="vampire" aria-pressed="false">Vampire</button><button class="theme-choice" data-theme-choice="kids" aria-pressed="false">Kids</button><button class="theme-choice" data-theme-choice="animation" aria-pressed="false">Animation</button><button class="theme-choice" data-theme-choice="gold-silver" aria-pressed="false">Gold + Silver</button></div><button class="btn install-btn" id="installBtn">Install app</button><button class="btn" id="authTop">Sign in</button><button class="btn" id="adminTop" hidden>Admin</button><button class="btn primary" id="submitTop">Submit an app</button></nav></header>
