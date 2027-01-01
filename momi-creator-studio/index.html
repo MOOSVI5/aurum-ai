@@ -207,7 +207,7 @@ async function submitApp(e){
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render()}));
 search.addEventListener("input",render);
 document.getElementById("submitTop").addEventListener("click",modal);
-document.getElementById("submitHero").addEventListener("click",modal);
+document.getElementById("submitHero")?.addEventListener("click",modal);
 document.getElementById("creatorSubmit").addEventListener("click",modal);
 document.getElementById("exploreBtn").addEventListener("click",()=>showStudioScreen("momiverse"));
 document.getElementById("closeModal").addEventListener("click",close);
