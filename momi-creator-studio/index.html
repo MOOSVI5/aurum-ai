@@ -113,13 +113,23 @@ body{background:#fbf4e8!important;color:#251915}.studio-shell{min-height:100vh;d
 @media(max-width:1120px){.category-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.home-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-layout{grid-template-columns:minmax(0,1fr) 220px}.top-brand{min-width:170px}}
 @media(max-width:820px){.studio-sidebar{width:68px;flex-basis:68px;padding:10px 6px}.side-brand{justify-content:center}.side-brand span{display:none}.side-link{justify-content:center;padding:11px 3px;font-size:0}.side-link span{font-size:18px}.side-motto{font-size:10px}.wrap{width:calc(100% - 68px);padding:0 12px 22px}.top{margin:0 -12px 14px;padding:11px 12px;flex-wrap:wrap}.top-brand{min-width:0;flex:1}.top-search-wrap{order:3;max-width:none;flex-basis:100%}.top-actions{gap:5px}.top .btn{font-size:10px;padding:8px}.home-layout{grid-template-columns:1fr}.home-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-note{display:none}.studio-banner{height:245px}.banner-copy{width:75%}.banner-art{right:1%;opacity:.5}.home-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.studio-sidebar{width:52px;flex-basis:52px}.side-brand img{width:40px;height:40px}.side-link{padding:9px 1px}.side-link span{font-size:16px}.side-motto{display:none}.wrap{width:calc(100% - 52px);padding:0 8px 18px}.top{margin:0 -8px;padding:9px}.top-studio-name{font-size:14px}.top-tagline{font-size:9px}.top-actions .install-btn{display:none}.top-actions .btn.primary{font-size:9px}.studio-banner{height:220px;padding:12px 8px}.banner-copy{width:100%}.banner-kicker{font-size:15px}.banner-copy h2{font-size:32px}.banner-copy p{font-size:12px}.banner-art{right:-50px;width:145px;height:145px;opacity:.25}.banner-art img{width:100px;height:100px}.banner-orbit{width:140px;height:140px}.category-tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.category-tiles button{min-height:64px;font-size:9px}.category-tiles button span{font-size:17px}.home-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-rail{grid-template-columns:1fr}.home-stats{flex-direction:column}.market-section.screen{padding:14px}.section-heading{align-items:flex-start;flex-direction:column}}
+
+/* Mobile-friendly navigation drawer: closed until the menu button is tapped */
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border:1px solid #dfc99f;border-radius:12px;background:#fffaf0;color:#690b17;font-size:23px;line-height:1;box-shadow:0 2px 7px #32140712}
+.studio-sidebar{position:fixed!important;z-index:31!important;left:0;top:0;bottom:0;height:100dvh!important;min-height:0!important;width:245px!important;max-width:82vw;flex:0 0 245px!important;overflow-y:auto!important;transform:translateX(-110%);transition:transform .24s ease;box-shadow:8px 0 28px #26000745!important}
+.studio-sidebar.drawer-open{transform:translateX(0)}
+.drawer-backdrop{position:fixed;inset:0;z-index:30;background:#16070bb0;backdrop-filter:blur(2px)}
+.drawer-backdrop[hidden]{display:none!important}
+.wrap{width:100%!important;max-width:none!important;margin:0!important;padding-left:clamp(10px,3vw,28px)!important;padding-right:clamp(10px,3vw,28px)!important}
+.top{margin-left:calc(-1 * clamp(10px,3vw,28px))!important;margin-right:calc(-1 * clamp(10px,3vw,28px))!important;padding-left:clamp(10px,3vw,28px)!important;padding-right:clamp(10px,3vw,28px)!important}
+@media(max-width:820px){.wrap{width:100%!important;padding-left:10px!important;padding-right:10px!important}.top{margin-left:-10px!important;margin-right:-10px!important;padding-left:10px!important;padding-right:10px!important}.studio-sidebar{width:245px!important;flex-basis:245px!important}.menu-toggle{width:40px;height:40px;flex-basis:40px}}
 </style></head>
-<body data-theme="white-red"><div class="studio-shell"><aside class="studio-sidebar">
+<body data-theme="white-red"><div class="studio-shell"><div class="drawer-backdrop" id="drawerBackdrop" hidden></div><aside class="studio-sidebar" id="studioSidebar" aria-label="Main navigation">
 <a class="side-brand" href="#home" data-go-screen="home"><img src="/icon.svg" alt="MomiCore logo"><span><b>MomiCore</b><small>MomiSphere – Achievers’ Habitat</small></span></a>
 <nav class="side-nav" aria-label="Studio navigation">
 <button class="side-link active" data-go-screen="home"><span>⌂</span>Home</button><button class="side-link" data-go-screen="momiverse"><span>▦</span>Apps</button><button class="side-link" data-go-screen="momiverse"><span>🎮</span>Games</button><button class="side-link" data-go-screen="momiverse"><span>♙</span>Creators</button><button class="side-link" data-go-screen="momiverse"><span>▤</span>Categories</button><button class="side-link" data-go-screen="momiverse"><span>▥</span>Top charts</button><button class="side-link" data-go-screen="momiverse"><span>◷</span>New releases</button><button class="side-link" data-go-screen="momiverse"><span>✦</span>Featured</button><button class="side-link" data-go-screen="momiverse"><span>▣</span>My apps</button>
 <div class="side-separator"></div><button class="side-link creator-side" data-go-screen="creator"><span>♛</span>Creator Studio</button><button class="side-link" id="sideSettings"><span>⚙</span>Settings</button><button class="side-link" data-go-screen="faq"><span>?</span>Help &amp; FAQ</button><button class="side-link" data-go-screen="about"><span>ⓘ</span>About MomiCore</button></nav><div class="side-motto">Together,<br>we grow stronger!</div></aside><div class="wrap">
-<header class="top"><div class="top-brand"><span class="top-studio-name">MOMI CREATOR STUDIO</span><span class="top-tagline">Create · Share · Grow</span></div><div class="top-search-wrap"><span>⌕</span><input id="topSearch" type="search" placeholder="Search apps, creators, or content…" aria-label="Search apps, creators, or content"></div><div class="top-actions"><button class="btn install-btn" id="installBtn">Tap to install</button><button class="btn" id="authTop">Sign in</button><button class="btn" id="adminTop" hidden>Admin</button><button class="btn primary" id="submitTop">Submit an app</button></div></header>
+<header class="top"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="studioSidebar" aria-expanded="false">☰</button><div class="top-brand"><span class="top-studio-name">MOMI CREATOR STUDIO</span><span class="top-tagline">Create · Share · Grow</span></div><div class="top-search-wrap"><span>⌕</span><input id="topSearch" type="search" placeholder="Search apps, creators, or content…" aria-label="Search apps, creators, or content"></div><div class="top-actions"><button class="btn install-btn" id="installBtn">Tap to install</button><button class="btn" id="authTop">Sign in</button><button class="btn" id="adminTop" hidden>Admin</button><button class="btn primary" id="submitTop">Submit an app</button></div></header>
 <main id="screenHost">
 <div class="screen active" id="screen-home" data-screen="home"><div class="home-layout"><div class="home-main">
 <section class="studio-banner" id="home"><div class="banner-copy"><div class="banner-kicker">MOMI CREATOR STUDIO</div><h2>Create <i>·</i> Share <i>·</i> Grow</h2><p>Turn your ideas into amazing apps,<br>and inspire the world!</p><button class="banner-cta" id="exploreBtn">Explore MomiVerse <span>›</span></button></div><div class="banner-art" aria-hidden="true"><div class="banner-orbit"></div><img src="/icon.svg" alt=""></div><div class="banner-dots"><span></span><span></span><span></span><span></span></div></section>
@@ -214,6 +224,23 @@ document.getElementById('authMode').onclick=()=>{isSignup=!isSignup;document.get
 document.getElementById('authForm').onsubmit=async e=>{e.preventDefault();const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;const result=isSignup?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(result.error){alert(result.error.message);return}if(isSignup&&!result.data.session){alert('Check your email to confirm your account, then sign in.');return}currentUser=result.data.user;closeAuth();await refreshAuth();if(currentUser?.email?.toLowerCase()===ADMIN_EMAIL)loadAdminApps();alert(isSignup?'Account created.':'Signed in successfully.')};
 document.getElementById('googleAuth').onclick=async()=>{const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)alert(error.message)};
 db.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;await refreshAuth();if(currentUser?.email?.toLowerCase()===ADMIN_EMAIL)loadAdminApps()});
+
+
+const menuToggle=document.getElementById('menuToggle');
+const studioSidebar=document.getElementById('studioSidebar');
+const drawerBackdrop=document.getElementById('drawerBackdrop');
+function setStudioMenu(open){
+  studioSidebar.classList.toggle('drawer-open',open);
+  drawerBackdrop.hidden=!open;
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  menuToggle.textContent=open?'✕':'☰';
+  document.body.style.overflow=open?'hidden':'';
+}
+menuToggle.addEventListener('click',()=>setStudioMenu(!studioSidebar.classList.contains('drawer-open')));
+drawerBackdrop.addEventListener('click',()=>setStudioMenu(false));
+studioSidebar.querySelectorAll('[data-go-screen]').forEach(link=>link.addEventListener('click',()=>setStudioMenu(false)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setStudioMenu(false)});
 
 track('page_view');refreshAuth().then(()=>{if(currentUser?.email?.toLowerCase()===ADMIN_EMAIL)loadAdminApps()});loadApps();
 </script></div></div></body></html>
